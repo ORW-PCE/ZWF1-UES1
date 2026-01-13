@@ -1,0 +1,55 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<!-- <TableSelectDialog contentWidth="60%" resizable="true" growing="true" growingThreshold="99" id="idSelectSimpleDialog" title="{/title}" search=".onSearch" confirm=".onClose" cancel=".onClose" multiSelect="true">
+
+		
+	</TableSelectDialog>
+	-->
+
+
+	<Dialog resizable="true" contentWidth="60%" 
+			contentHeight="80%" showHeader="true" 
+			verticalScrolling="false" 
+			horizontalScrolling="false" 
+			title="{dialogModel>/title}">
+		<content>
+			<VBox id='idSelectTableODataSel'>
+				<SearchField search=".onSearch"/>
+		
+				<List items="{selectTableOdataDialogModel>/SelectionFields}" showNoData="false" showSeparators="None">
+					<CustomListItem >
+						<HBox>
+							<Label text="{selectTableOdataDialogModel>label}:" width="12em" textAlign="End" class="sapUiTinyMarginTop sapUiTinyMarginEnd"/>
+							<Select items="{selectTableOdataDialogModel>/SelectionFieldsFilterOperators}" class="sapUiTinyMarginEnd" width="6em" selectedKey="{selectTableOdataDialogModel>operator}">
+								<core:Item key="{selectTableOdataDialogModel>key}" text="{selectTableOdataDialogModel>text}"></core:Item>
+							</Select>
+							
+							<Input value="{selectTableOdataDialogModel>value}" submit=".onSearch" visible="{=${selectTableOdataDialogModel>type} !== 'D'}" />
+							<DatePicker value="{ path: 'selectTableOdataDialogModel>dateValue', type:'sap.ui.model.type.Date', formatOptions: {pattern: 'dd.MM.yyyy'}}" change=".onSearch" visible="{=${selectTableOdataDialogModel>type} === 'D'}" />
+							
+						</HBox>
+					</CustomListItem>
+				</List>
+				<HBox>
+
+				</HBox>
+			</VBox>
+			<ScrollContainer vertical="true" horizontal="false" width="100%" height="95%" id="idSelectTableODataScroll">
+				<Table growing="true" 
+						growingScrollToLoad="true" id="idSelectTableODataTable" 
+						growingThreshold="99"						
+						sticky="HeaderToolbar,ColumnHeaders" 
+						itemPress=".onClose" 
+						mode="{= !!${dialogModel>/multiselect} ? 'MultiSelect' : 'None' }">
+
+				</Table>
+			</ScrollContainer>
+			<Label/>
+		</content>
+		<buttons>
+			<Button text="{i18n>Vybrat}" press=".onClose" type="Emphasized" visible="{dialogModel>/multiselect}"/>
+			<Button text="{i18n>Zavrit}" press=".onClose" />
+		</buttons>
+	</Dialog>
+
+</core:FragmentDefinition>

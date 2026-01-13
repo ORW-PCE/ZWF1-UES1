@@ -1,0 +1,15 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		confirm="onDataTableSortDialogConfirm">
+		<sortItems>
+            <ViewSettingsItem text="{i18n>nic}" key="" selected="true" />
+			<ViewSettingsItem text="{i18n>Os_č}" key="PERNR"  />
+			<ViewSettingsItem text="{i18n>Osoba}" key="PERSON" />
+			<ViewSettingsItem text="{i18n>NS}" key="KOSTL" />
+			<ViewSettingsItem text="{i18n>Zdůvodnění}" key="REASON" />
+			<ViewSettingsItem text="{i18n>Částka}" key="WRBTR" />
+		</sortItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,58 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+	xmlns:c="sap.ui.core"
+>
+<Dialog resizable="true" showHeader="true" title="{i18n>Položky}">			
+    <VBox class="sapUiSmallMargin">
+        <!-- <Label text="{i18n>Datum}"/> -->
+        <!-- <DatePicker 												
+            dateValue="{polozkaZalohyEdit>/data/DATUM/value}" 
+            maxDate="{polozkaZalohyEdit>/maxDate}"
+            displayFormat="dd.MM.yyyy"
+            editable="true"/> -->
+        
+     <!--   <Label text="{i18n>Účet_HK}" class="sapUiSmallMarginTop" visible="true"/>            
+        <Input value="{polozkaZalohyEdit>/data/HKONT}" width="100%" editable="false" visible="true"/>	-->
+        <Label text="{i18n>Částka}"/>
+        <Input  
+            id="idInputWRBTRFragment"																		
+            value="{
+                path:'polozkaZalohyEdit>/data/WRBTR', 
+                type:'sap.ui.model.type.Float',
+                formatOptions: {
+                    maxIntegerDigits: 11,
+                    maxFractionDigits: 3,
+                    minFractionDigits: 2,
+                    parseAsString: true,
+                    style: 'standard'												
+                }
+            }"
+            textAlign="Right" change="onInputValueChanged" liveChange="onInputValueLiveChange" submit="onInputValueSubmit"/>	
+        <Label text="{i18n>Měna}"/>
+        <Input id="idInputWaers" width="50%" value="{polozkaZalohyEdit>/data/WAERS}" class="sapUiMediumMarginBottom" showValueHelp="true" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit"/>
+<!--         <Label text="{i18n>_%}"/>
+        <Input id="idInputProcento" type="Number" value="{polozkaZalohyEdit>/data/procento}" liveChange="onInputValueLiveChange" change="onInputValueChanged" class="sapUiMediumMarginBottom"/>  --> 
+        <Label text="{i18n>NS}" class="sapUiSmallMarginTop" visible="true"/>            
+        <Input id="idInputKOSTL" value="{polozkaZalohyEdit>/data/KOSTL}" width="100%" editable="true" visible="true" showValueHelp="true" valueHelpRequest="onInputValueHelpRequest"/>
+        <Label text="{i18n>Profitcentrum}" class="sapUiSmallMarginTop" visible="true"/>            
+        <Input id="idInputPRCTR" value="{polozkaZalohyEdit>/data/PRCTR}" width="100%" editable="true" visible="true" showValueHelp="true" valueHelpRequest="onInputValueHelpRequest"/>
+        <Label text="{i18n>Prvek}" class="sapUiSmallMarginTop" visible="true"/>            
+        <Input id="idInputPSPNR" value="{polozkaZalohyEdit>/data/PSPNR}" width="100%" editable="true" visible="true" showValueHelp="true" valueHelpRequest="onInputValueHelpRequest"/>	
+        <Label text="{i18n>Zdroj}" class="sapUiSmallMarginTop" visible="true"/>            
+        <Input id="idInputAUFNR" value="{polozkaZalohyEdit>/data/AUFNR}" width="100%" editable="true" visible="true" showValueHelp="true" valueHelpRequest="onInputValueHelpRequest"/>	
+        <Label text="{i18n>Pracovní_úsek}" class="sapUiSmallMarginTop" visible="true"/>            
+        <Input id="idInputGSBER" value="{polozkaZalohyEdit>/data/GSBER}" width="100%" editable="true" visible="true" showValueHelp="true" valueHelpRequest="onInputValueHelpRequest"/>	
+        <Label text="{i18n>Text_položky}" class="sapUiSmallMarginTop" visible="true"/>            
+        <Input value="{polozkaZalohyEdit>/data/SGTXT}" width="100%" editable="true" visible="true"/>
+        
+    </VBox>
+
+    <buttons>
+        <Button text="{i18n>Potvrdit}" type="Accept" press=".onAcceptDialog" />
+        <Button text="{i18n>Zrušit}" type="Reject" press=".onCloseDialog" />
+    </buttons>
+
+</Dialog>
+
+</c:FragmentDefinition>

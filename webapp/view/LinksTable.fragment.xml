@@ -1,0 +1,26 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Table items="{ path: '/DocLinkSet' }">
+		<headerToolbar>
+			<OverflowToolbar >	
+				<Title text="{i18n>Odkazy}"/>	
+			</OverflowToolbar>
+		</headerToolbar>	
+		<items>
+			<ColumnListItem type="Active">
+				<cells>
+					<Link
+						text="{Docname}"
+						target="_blank"
+						href="{Docurl}" />
+				</cells>
+			</ColumnListItem>
+		</items>
+		<columns>
+			<Column>
+				<header>
+					<Label text="{i18n>Soubor}"/>
+				</header>			
+			</Column>		
+		</columns>
+	</Table>
+</core:FragmentDefinition>

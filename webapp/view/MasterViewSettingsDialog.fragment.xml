@@ -1,0 +1,47 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		title="{i18n>Výběr}"
+		sortDescending="true"
+		confirm="onViewSettingsDialogConfirm"
+		selectedSortItem="sortItem3">
+		<sortItems>
+			<ViewSettingsItem text="{i18n>Datum_založení}" key="1" selected="true" />
+		</sortItems>  
+		<filterItems>
+			<ViewSettingsFilterItem id="statuslist" text="{i18n>Status}" key="3" items="{path: 'masterView>/filters/STATUS_LIST'}">
+				<items>
+					<ViewSettingsItem text="{masterView>description}" key="{masterView>key}" selected="{masterView>selected}"/>
+					<!--<ViewSettingsItem text="{i18n>Založeno}" key="3a" selected="{masterView>/filters/statusSelected/0}"  />
+					<ViewSettingsItem text="{i18n>V_běhu}" key="3b" selected="{masterView>/filters/statusSelected/1}" />
+					<ViewSettingsItem text="{i18n>Schváleno}" key="3c" selected="{masterView>/filters/statusSelected/2}" />
+					<ViewSettingsItem text="{i18n>Zamítnuto}" key="3d" selected="{masterView>/filters/statusSelected/3}"  />
+					<ViewSettingsItem text="{i18n>Zpracováno}" key="3e" selected="{masterView>/filters/statusSelected/4}"  />
+					<ViewSettingsItem text="{i18n>Zrušeno}" key="3f" selected="{masterView>/filters/statusSelected/5}"  />
+
+					<ViewSettingsItem text="{i18n>Vyplacení_prov_zál}" key="3g" selected="{masterView>/filters/statusSelected/6}"  />
+					<ViewSettingsItem text="{i18n>Připomínkování}" key="3j" selected="{masterView>/filters/statusSelected/7}"  /> -->
+
+				</items>
+			</ViewSettingsFilterItem>
+			<ViewSettingsFilterItem text="{i18n>Období}" key="4" multiSelect="false" >
+				<items>
+					<ViewSettingsItem text="{i18n>Týden}" key="4a" selected="{masterView>/filters/periodSelected/0}" />
+					<ViewSettingsItem text="{i18n>Měsíc}" key="4b" selected="{masterView>/filters/periodSelected/1}" />
+					<ViewSettingsItem text="{i18n>3_měsíce}" key="4c" selected="{masterView>/filters/periodSelected/2}"  />
+					<ViewSettingsItem text="{i18n>Rok}" key="4d" selected="{masterView>/filters/periodSelected/3}"  />
+					<ViewSettingsItem text="{i18n>Vše}" key="4e" selected="{masterView>/filters/periodSelected/4}"  />
+				</items>
+			</ViewSettingsFilterItem>	
+			<ViewSettingsFilterItem id="typZadostilist" text="{i18n>Typ_žádosti}" key="5" items="{path: 'masterView>/filters/TYP_ZADOSTI_LIST'}">
+				<items>
+					<ViewSettingsItem text="{masterView>description}" key="{masterView>key}" selected="{masterView>selected}"/>
+				</items>
+			</ViewSettingsFilterItem>					
+		</filterItems>
+        <presetFilterItems>
+
+        </presetFilterItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

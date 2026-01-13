@@ -1,0 +1,79 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+>
+<Dialog resizable="true" showHeader="true" contentWidth="60%" title="{i18n>Žádost_o_založení_dodavatele}">			
+
+	<f:SimpleForm  title="" layout="ColumnLayout" columnsL="1" columnsXL="1" columnsM="1">
+		<f:content>
+			<Label text="{i18n>Účtová_skupina_dodavatele}"/>
+			<Select editable="true" selectedKey="{supplierReqModel>/data/Ktokk}" items="{/SupplierKtokkSet}" width="100%"   > 
+                <items>
+                    <core:Item key="{Ktokk}" text="{Ktokk} ({Txt30})"></core:Item>
+                </items>                
+            </Select>
+
+			<Label text="{i18n>Nákupní_organizace}"/>
+			<Select editable="true" selectedKey="{supplierReqModel>/data/Ekorg}" items="{/SupplierEkorgSet}" width="100%">
+                <items>
+                    <core:Item key="{Ekorg}" text="{Ekorg} ({Ekotx})"></core:Item>
+                </items>                
+            </Select>			
+            
+            <Label text="{i18n>IČO}" visible="{=${supplierReqModel>/data/Ktokk}==='TUZ'}"/>
+            <Input editable="true" value="{supplierReqModel>/data/Stcd2}" maxLength="10" width="100%" visible="{=${supplierReqModel>/data/Ktokk}==='TUZ'}"/> 
+
+            <Label text="{i18n>Dodavatel_z_EU_VAT}" visible="{=${supplierReqModel>/data/Ktokk}==='ZAH'}"/>
+            <Input editable="true" value="{supplierReqModel>/data/Stceg}" maxLength="10" width="100%" visible="{=${supplierReqModel>/data/Ktokk}==='ZAH'}"/> 
+
+            <Label text="{i18n>Jméno}"/>
+            <Input editable="true" value="{supplierReqModel>/data/Name1}" maxLength="40" width="100%"/> 
+
+            <Label text=""/>
+            <Input editable="true" value="{supplierReqModel>/data/Name2}" maxLength="40" width="100%"/> 
+
+            <Label text="{i18n>Ulice_číslo_domu}" visible="{=${supplierReqModel>/data/Ktokk}==='ZAH'}"/>
+            <Input editable="true" value="{supplierReqModel>/data/Street}" maxLength="60" width="100%" visible="{=${supplierReqModel>/data/Ktokk}==='ZAH'}">
+				<layoutData>
+					<f:ColumnElementData cellsSmall="6" cellsLarge="6" />
+				</layoutData>	            
+            </Input> 
+            <Input editable="true" value="{supplierReqModel>/data/HouseNum1}" maxLength="10" width="100%" visible="{=${supplierReqModel>/data/Ktokk}==='ZAH'}">
+				<layoutData>
+					<f:ColumnElementData cellsSmall="2" cellsLarge="2" />
+				</layoutData>	            
+            </Input> 
+
+            <Label text="{i18n>PSČ_město}" visible="{=${supplierReqModel>/data/Ktokk}==='ZAH'}"/>
+            <Input editable="true" value="{supplierReqModel>/data/PostCode1}" maxLength="10" width="100%" visible="{=${supplierReqModel>/data/Ktokk}==='ZAH'}">
+				<layoutData>
+					<f:ColumnElementData cellsSmall="2" cellsLarge="2" />
+				</layoutData>	            
+            </Input> 
+            <Input editable="true" value="{supplierReqModel>/data/City1}" maxLength="40" width="100%" visible="{=${supplierReqModel>/data/Ktokk}==='ZAH'}">
+				<layoutData>
+					<f:ColumnElementData cellsSmall="6" cellsLarge="6" />
+				</layoutData>	            
+            </Input> 
+
+            <Label text="{i18n>Stát}" visible="{=${supplierReqModel>/data/Ktokk}==='ZAH'}"/>
+            <Input id="idInputLandx" editable="true" value="{supplierReqModel>/data/Landx}" maxLength="15" width="100%" showValueHelp="true" valueHelpOnly="true" valueHelpRequest="onInputValueHelpRequest" visible="{=${supplierReqModel>/data/Ktokk}==='ZAH'}">
+				<layoutData>
+					<f:ColumnElementData cellsSmall="2" cellsLarge="2" />
+				</layoutData>	            
+            </Input> 
+
+
+
+		</f:content>
+	</f:SimpleForm>
+
+    <buttons>
+        <Button text="{i18n>Potvrdit}" type="Accept" press=".onAcceptDialog" />
+        <Button text="{i18n>Zrušit}" type="Reject" press=".onCloseDialog" />
+    </buttons>
+
+</Dialog>
+
+</core:FragmentDefinition>

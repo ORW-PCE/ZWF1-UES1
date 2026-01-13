@@ -1,0 +1,322 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<ScrollContainer >
+	<Table visible="{detailView>/ZalohaVisible}" items="{ path: 'Data>FormData/POLOZKY_ZALOHA' }" mode="MultiSelect" sticky="HeaderToolbar,ColumnHeaders" itemPress="onDataTableItemPress" id="PolozkyZalohyUhradyTable">
+		<headerToolbar>
+			<OverflowToolbar>
+			<Title text="{i18n>Položky_zálohy}"/>
+				<ToolbarSpacer />	
+				<Button icon="sap-icon://add" press="onPolozkyZalohyNewRow" enabled="{detailView>/editable}"/>
+				<Button icon="sap-icon://edit" press="onPolozkyZalohyEditRow" enabled="{detailView>/editable}"/>
+				<Button icon="sap-icon://copy" press="onPolozkyZalohyCopyRow" enabled="{detailView>/editable}"/>
+				<Button icon="sap-icon://delete" press="onPolozkyZalohyDeleteRow" enabled="{detailView>/editable}"/>
+				<Button
+					class="sapUiSmallMarginLeft"
+					tooltip="{i18n>Třídění}"
+					icon="sap-icon://sort"
+					press="onPolozkyTableSort"/>				
+			</OverflowToolbar>
+		</headerToolbar>
+		
+		<items>
+			<ColumnListItem type="Active" id="tableDataItemPolozkyZaloha">
+				<cells>
+				<!--	<Label text="{Data>HKONT}" design="Bold" wrapping="true" />  -->
+	<!--				<Label text="{Data>WRBTR}" design="Bold" wrapping="true" />
+					<Label text="{Data>WAERS}" design="Bold" wrapping="true"/>				
+						
+					<Text text="{Data>KOSTL}" />
+					<Text text="{Data>PRCTR}" />
+					<Text text="{Data>AUFNR}" />
+					<Text text="{Data>GSBER}" />
+					<Text text="{Data>SGTXT}" />
+-->
+					<ObjectNumber
+							number="{
+								parts:[{path:'Data>WRBTR'},{path:'Data>WAERS'}],
+								type: 'sap.ui.model.type.Currency',
+								formatOptions: {showMeasure: false}
+							}"
+							unit="{Data>WAERS}" />			
+				<!--	<Text text="{parts:['Data>WRBTR'], formatter:'.formatPercent'}" />	-->
+					<Text text="{Data>KOSTL}" />
+					<Text text="{Data>PRCTR}" />
+					<Text text="{Data>PSPNR}" />
+					<Text text="{Data>AUFNR}" />
+					<Text text="{Data>GSBER}" />
+					<Text text="{Data>SGTXT}" />						
+
+				</cells>
+			</ColumnListItem>
+		</items>
+		<columns>
+	<!--		<Column width="8em">
+				<header>
+					<Label text="{i18n>Účet_HK}"/>
+				</header>			
+			</Column>		-->
+			<Column hAlign="End" width="12em" >
+				<header>
+					<Label text="{i18n>Částka}"/>
+				</header>			
+			</Column>	
+		<!--	<Column width="6em" >
+				<header>
+					<Label text="{i18n>Měna}"/>
+				</header>			
+			</Column>	
+-->
+<!--			<Column width="6em">
+				<header>
+					<Label text="{i18n>_%}"/>
+				</header>			
+			</Column>	-->
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>NS}"/>
+				</header>			
+			</Column>				
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Profitcentrum}"/>
+				</header>			
+			</Column>	
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Prvek}"/>
+				</header>			
+			</Column>			
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Zdroj}"/>
+				</header>			
+			</Column>				
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Pracovní_úsek}"/>
+				</header>			
+			</Column>	
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Text_položky}"/>
+				</header>			
+			</Column>							
+		
+		</columns>
+	</Table>
+	<Table visible="{=${detailView>/UhradaVisible} &amp;&amp; ${detailView>/IsNotEdison}}" items="{ path: 'Data>FormData/POLOZKY' }" mode="MultiSelect" sticky="HeaderToolbar,ColumnHeaders" itemPress="onDataTableItemPress" id="PolozkyUhradyTable">
+		<headerToolbar>
+			<OverflowToolbar>
+			<Title text="{i18n>Položky_úhrady}"/>
+			<ToolbarSpacer />
+			<Button icon="sap-icon://add" press="onPolozkyUhradyNewRow" enabled="{detailView>/editable}"/>
+			<Button icon="sap-icon://edit" press="onPolozkyUhradyEditRow" enabled="{detailView>/editable}"/>
+			<Button icon="sap-icon://copy" press="onPolozkyUhradyCopyRow" enabled="{detailView>/editable}"/>
+			<Button icon="sap-icon://delete" press="onPolozkyUhradyDeleteRow" enabled="{detailView>/editable}"/>
+			<Button
+				class="sapUiSmallMarginLeft"
+				tooltip="{i18n>Třídění}"
+				icon="sap-icon://sort"
+				press="onPolozkyUhradyTableSort"/>				
+		</OverflowToolbar>
+		</headerToolbar>
+		
+		<items>
+			<ColumnListItem type="Active" id="tableDataItemPolozky" highlight="{=${Data>GENERATED}==='X' ? 'Information' : 'None'}">
+				<cells>
+					<!--<Label text="{Data>HKONT}" design="Bold" wrapping="true" />  -->
+					<Label text="{parts:[{path:'Data>FORM_GUID'}, {path:'Data>LINE_ID'},{path:'Data>GENERATED'}], formatter: '.formatter.hideHKONT'}" design="Bold" wrapping="true" /> 
+
+					<Text text="{Data>EBELP}" visible="{detailView>/ObjednavkaVisible}"/>
+
+					<!--<Label text="{Data>WRBTR}" design="Bold" wrapping="true" />
+					<Label text="{Data>WAERS}" design="Bold" wrapping="true"/>		-->
+					<ObjectNumber
+							number="{
+								parts:[{path:'Data>WRBTR'},{path:'Data>WAERS'}],
+								type: 'sap.ui.model.type.Currency',
+								formatOptions: {showMeasure: false}
+							}"
+							unit="{Data>WAERS}" />						
+					<Text text="{parts:['Data>WRBTR'], formatter:'.formatPercent'}" />		
+					<Text text="{Data>KOSTL}" />
+					<Text text="{Data>PSPNR}" />
+					<Text text="{Data>AUFNR}" />
+					<Text text="{Data>GSBER}" />
+					<Text text="{Data>SGTXT}" />
+					
+
+						
+
+				</cells>
+			</ColumnListItem>
+		</items>
+		<columns>
+			<Column width="16em">
+				<header>
+				<!--	<Label text="{i18n>Účet_HK}"/>-->
+					<Label text="{i18n>Položka}"/>
+				</header>			
+			</Column>		
+			<Column width="5em" hAlign="End" visible="{detailView>/ObjednavkaVisible}" >
+				<header>
+					<Label text="{i18n>Položka_obj}"/>
+				</header>			
+			</Column>				
+			<Column hAlign="End" width="12em" >
+				<header>
+					<Label text="{i18n>Částka}"/>
+				</header>			
+			</Column>	
+			<!--
+			<Column width="6em" >
+				<header>
+					<Label text="{i18n>Měna}"/>
+				</header>			
+			</Column>		
+			-->
+			<Column width="6em">
+				<header>
+					<Label text="%"/>
+				</header>			
+			</Column>	
+			<Column width="8em">
+				<header>
+					<Label text="NS"/>
+				</header>			
+			</Column>				
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Prvek}"/>
+				</header>			
+			</Column>	
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Zdroj}"/>
+				</header>			
+			</Column>				
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Pracovní_úsek}"/>
+				</header>			
+			</Column>	
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Text_položky}"/>
+				</header>			
+			</Column>							
+		
+		</columns>
+	</Table>	
+
+	<Table visible="{detailView>/IsEdison}" items="{ path: 'Data>FormData/POLOZKY', filters: [{ path: 'GENERATED', operator: 'NE', value1: 'X'}] }" mode="MultiSelect" sticky="HeaderToolbar,ColumnHeaders" id="PolozkyEdisonTable">
+		<headerToolbar>
+			<OverflowToolbar>
+			<Title text="{i18n>Položky_EDISON}"/>
+			<ToolbarSpacer />
+			<Button icon="sap-icon://delete" press="onPolozkyUhradyDeleteRow" enabled="{detailView>/editable}"/>
+			<Button
+				class="sapUiSmallMarginLeft"
+				tooltip="{i18n>Třídění}"
+				icon="sap-icon://sort"
+				press="onPolozkyUhradyTableSort"/>				
+		</OverflowToolbar>
+		</headerToolbar>
+		
+		<items>
+			<ColumnListItem type="Active" id="tableDataItemPolozkyEdison">
+				<cells>
+					<Label text="{Data>EBELN}" design="Bold" wrapping="true" /> 
+					<Text text="{Data>DODAVATEL_TEXT}" />
+					<ObjectNumber
+							number="{
+								parts:[{path:'Data>WRBTR'},{path:'Data>WAERS'}],
+								type: 'sap.ui.model.type.Currency',
+								formatOptions: {showMeasure: false}
+							}"
+							unit="{Data>WAERS}" />						
+					<Text text="{parts:['Data>WRBTR'], formatter:'.formatPercent'}" />		
+					<Text text="{Data>KOSTL}" />
+					<Text text="{Data>PSPNR}" />
+					<Text text="{Data>AUFNR}" />
+					<Text text="{Data>GSBER}" />
+					<Text text="{Data>SGTXT}" />
+					
+				</cells>
+			</ColumnListItem>
+		</items>
+		<columns>
+			<Column width="16em">
+				<header>
+					<Label text="{i18n>Č_objednávky}"/>
+				</header>			
+			</Column>		
+			<Column width="20em" >
+				<header>
+					<Label text="{i18n>Dodavatel}"/>
+				</header>			
+			</Column>				
+			<Column hAlign="End" width="12em" >
+				<header>
+					<Label text="{i18n>Částka}"/>
+				</header>			
+			</Column>	
+			<!--
+			<Column width="6em" >
+				<header>
+					<Label text="{i18n>Měna}"/>
+				</header>			
+			</Column>		
+			-->
+			<Column width="6em">
+				<header>
+					<Label text="{i18n>_%}"/>
+				</header>			
+			</Column>	
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>NS}"/>
+				</header>			
+			</Column>				
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Prvek}"/>
+				</header>			
+			</Column>	
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Zdroj}"/>
+				</header>			
+			</Column>				
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Pracovní_úsek}"/>
+				</header>			
+			</Column>	
+			<Column width="8em">
+				<header>
+					<Label text="{i18n>Text_položky}"/>
+				</header>			
+			</Column>							
+		
+		</columns>
+	</Table>	
+
+	<HBox class="sapUiTinyMarginTopBottom" visible="{detailView>/UhradaVisible}">
+		<Label class="sapUiTinyMarginBeginEnd" text="{i18n>Dal}:" />
+		<ObjectNumber class="sapUiTinyMarginBeginEnd" number="{
+									parts:[{path:'detailView>/sumPolozkyH'},{path:'Data>FormData/WAERS'}],
+									type: 'sap.ui.model.type.Currency',
+									formatOptions: {showMeasure: false}
+								}" unit="{Data>FormData/WAERS}" />		
+		<Label class="sapUiTinyMarginBeginEnd" text="{i18n>Má_dáti}: "/>
+		<ObjectNumber class="sapUiTinyMarginBeginEnd" number="{
+									parts:[{path:'detailView>/sumPolozkyS'},{path:'Data>FormData/WAERS'}],
+									type: 'sap.ui.model.type.Currency',
+									formatOptions: {showMeasure: false}
+								}" unit="{Data>FormData/WAERS}" />
+		<Text class="sapUiTinyMarginBeginEnd" text="({parts:['detailView>/sumPolozkyS'], formatter:'.formatPercent'} %)" />																
+	</HBox>
+	
+	</ScrollContainer>
+
+</core:FragmentDefinition>

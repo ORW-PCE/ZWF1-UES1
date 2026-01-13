@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "2.4"
+metadata:
+  name: zwf1.ues1
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: vsb_zschval_proj_odata
+          url: http://sfd.vsb.cz:8000
+        app:
+          name: ZWF1_UES1
+          description: mimoradne odmeny
+          package: ZWF1_F
+          transport: GWDK900694
+          

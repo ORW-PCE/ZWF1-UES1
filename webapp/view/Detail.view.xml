@@ -1,0 +1,313 @@
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:semantic="sap.m.semantic"
+	xmlns:table="sap.ui.table" xmlns:footerbar="sap.ushell.ui.footerbar"
+	controllerName="zwf1.ues1.controller.Detail">
+	<semantic:DetailPage id="page" navButtonPress="onNavBack" showNavButton="{device>/system/phone}" title="{parts:['Data>FormNumber'], formatter: '.formatter.formatDetailTitle'}"
+		enableScrolling="true" busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}">
+		<semantic:content>
+			<IconTabBar id="iconTabBar" class="sapUiResponsiveContentPadding" select="_onTabSelect">
+				<items>
+					<IconTabFilter id="iconTabBarFilterInfo" icon="sap-icon://hint" tooltip="{i18n>detailIconTabBarInfo}" key="iconTabBarFilterInfo">
+						<Text text="{i18n>paragraphText}" visible="{detailView>/paragraphVisible}" width="100%"/> 
+
+						<f:SimpleForm  id="infoForm" title="" columnsL="1" columnsXL="1" columnsM="1" layout="ColumnLayout">
+							<f:content>
+
+								<Label text="{i18n>Typ_žádosti}"/>
+								<Select id="idSelectUESType" width="50%" forceSelection="false" editable="{detailView>/editable}" change="onInputValueChanged" selectedKey="{Data>FormData/TYP_ZADOSTI}" items="{/UESTypeSet}">	
+									<core:Item key="{TypZadosti}" text="{Ktext}"></core:Item>
+								</Select>		
+
+								<Label text="{i18n>Žadatel}"/>
+								<Input id="idInputZadatelPernr" valueLiveUpdate="true" liveChange="onInfoChanged" editable="{detailView>/editable}" value="{Data>FormData/ZADATEL_PERNR}" showValueHelp="true" width="100%" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit">							
+									<layoutData>
+										<f:ColumnElementData cellsSmall="2" cellsLarge="2" />
+									</layoutData>								
+								</Input>
+								<Input id="idInputZadatelUname" editable="false" value="{Data>FormData/ZADATEL_UNAME}" width="100%" >							
+									<layoutData>
+										<f:ColumnElementData cellsSmall="2" cellsLarge="2" />
+									</layoutData>								
+								</Input>
+								<Text text="{Data>FormData/ZADATEL_OSOBA}" />		
+
+								<Label text="{i18n>Útvar}"/>
+								<Input id="idInputOrgehShort" valueLiveUpdate="true" liveChange="onInfoChanged" value="{Data>FormData/ORGEH_SHORT}" showValueHelp="true" width="100%" editable="false" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit">	
+									<layoutData>
+										<f:ColumnElementData cellsSmall="4" cellsLarge="4" />
+									</layoutData>									
+								</Input>
+								<Text text="{Data>FormData/ORGEH_TEXT}"/>														
+
+								<Label text="{i18n>Parafista}"/>
+								<Input id="idInputParafistaUname" valueLiveUpdate="true" liveChange="onInfoChanged" value="{Data>FormData/PARAFISTA_UNAME}" showValueHelp="true" width="100%" editable="{detailView>/editable}" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit" class="sapUiMediumMarginBottom"/>	
+								<Text text="{Data>FormData/PARAFISTA_OSOBA}" />						
+
+								<Label />
+
+								<Label text="{i18n>Objednávka}" visible="{detailView>/ObjednavkaVisible}"/>
+								<Input id="idInputEbeln" valueLiveUpdate="true" liveChange="onInfoChanged" value="{Data>FormData/EBELN}" showValueHelp="true" visible="{detailView>/ObjednavkaVisible}" width="50%" editable="{detailView>/editable}" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit"/>
+
+								<Label text="{i18n>Text_k_objednávce}" visible="{detailView>/ObjednavkaVisible}"/>
+								<Input id="idInputCisloOpPosudku" valueLiveUpdate="true" liveChange="onInfoChanged" value="{Data>FormData/CISLO_OP_POSUDKU}" showValueHelp="false" visible="{detailView>/ObjednavkaVisible}" width="50%" editable="{detailView>/editable}" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit"/>
+
+
+								<Label text="{i18n>Dodavatel}" visible="{detailView>/DodavatelVisible}"/>
+								<Input id="idInputDodavatelUname" valueLiveUpdate="true" liveChange="onInfoChanged" value="{Data>FormData/LIFNR}" visible="{detailView>/DodavatelVisible}" showValueHelp="true" width="100%" editable="{detailView>/editable}" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit"/>
+								<Text text="{Data>FormData/DODAVATEL/0/NAME1}" visible="{detailView>/DodavatelVisible}" />
+								
+								<Label text="{i18n>Bankovní_účet_stát_kód_účet}" visible="{detailView>/DodavatelVisible}"/>
+								<Input id="idInputBanks" valueLiveUpdate="true" liveChange="onInfoChanged" visible="{detailView>/DodavatelVisible}" value="{Data>FormData/DODAVATEL/0/BANKS}" showValueHelp="false" width="100%" editable="{detailView>/editable}" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit">
+									<layoutData>
+										<f:ColumnElementData cellsSmall="1" cellsLarge="1" />
+									</layoutData>		
+								</Input>							
+								<Input id="idInputBankl" valueLiveUpdate="true" liveChange="onInfoChanged" visible="{detailView>/DodavatelVisible}" value="{Data>FormData/DODAVATEL/0/BANKL}" showValueHelp="false" width="100%" editable="{detailView>/editable}" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit">
+									<layoutData>
+										<f:ColumnElementData cellsSmall="1" cellsLarge="1" />
+									</layoutData>		
+								</Input>								
+								<Input id="idInputBankn" valueLiveUpdate="true" liveChange="onInfoChanged" visible="{detailView>/DodavatelVisible}" value="{Data>FormData/DODAVATEL/0/BANKN}" showValueHelp="false" width="100%" editable="{detailView>/editable}" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit">
+									<layoutData>
+										<f:ColumnElementData cellsSmall="2" cellsLarge="2" />
+									</layoutData>		
+								</Input>	
+
+								<Label text="{i18n>IBAN}" visible="{detailView>/DodavatelVisible}"/>
+								<Input id="idInputIBAN" valueLiveUpdate="true" liveChange="onInfoChanged" visible="{detailView>/DodavatelVisible}" value="{Data>FormData/DODAVATEL/0/IBAN}" showValueHelp="false" width="50%" editable="{detailView>/editable}" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit">	
+								</Input>							
+
+								<Label text="{i18n>Jméno}" visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" />
+								<Input 	id="idInputName1" 
+										valueLiveUpdate="true" 
+										liveChange="onInfoChanged" 
+										value="{Data>FormData/DODAVATEL/0/NAME1}" 
+										visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" 
+										width="50%" 
+										maxLength="35"
+										editable="{detailView>/editable}" 
+										change="onInputValueChanged" 
+										submit="onInputValueSubmit"/>
+
+								<Label text="{i18n>Jméno_2}" visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" />
+								<Input 	id="idInputName2" 
+										valueLiveUpdate="true" 
+										liveChange="onInfoChanged" 
+										value="{Data>FormData/DODAVATEL/0/NAME2}" 
+										visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" 
+										width="50%" 
+										maxLength="35"
+										editable="{detailView>/editable}" 
+										change="onInputValueChanged" 
+										submit="onInputValueSubmit"/>
+
+								<Label text="{i18n>Ulice}" visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" />
+								<Input 	id="idInputStras" 
+										valueLiveUpdate="true" 
+										liveChange="onInfoChanged" 
+										value="{Data>FormData/DODAVATEL/0/STRAS}" 
+										visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" 
+										width="50%" 
+										maxLength="35"
+										editable="{detailView>/editable}" 
+										change="onInputValueChanged" 
+										submit="onInputValueSubmit"/>
+
+								<Label text="{i18n>Město}" visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" />
+								<Input 	id="idInputOrt01" 
+										valueLiveUpdate="true" 
+										liveChange="onInfoChanged" 
+										value="{Data>FormData/DODAVATEL/0/ORT01}" 
+										visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" 
+										width="50%" 
+										maxLength="35"
+										editable="{detailView>/editable}" 
+										change="onInputValueChanged" 
+										submit="onInputValueSubmit"/>
+
+								<Label text="{i18n>PSČ}" visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" />
+								<Input 	id="idInputPstlz" 
+										valueLiveUpdate="true" 
+										liveChange="onInfoChanged" 
+										value="{Data>FormData/DODAVATEL/0/PSTLZ}" 
+										visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" 
+										width="10%" 
+										maxLength="10"
+										editable="{detailView>/editable}" 
+										change="onInputValueChanged" 
+										submit="onInputValueSubmit"/>
+
+								<Label text="{i18n>Stát}" visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" />
+								<Input 	id="idInputLand1" 
+										valueLiveUpdate="true" 
+										liveChange="onInfoChanged" 
+										value="{Data>FormData/DODAVATEL/0/LAND1}" 
+										visible="{=${Data>FormData/JEDNORAZ_DOD} === 'X'}" 
+										width="10%" 
+										maxLength="2"
+										showValueHelp="true"
+										valueHelpRequest="onInputValueHelpRequest" 
+										editable="{detailView>/editable}" 
+										change="onInputValueChanged" 
+										submit="onInputValueSubmit"/>
+
+								<Label text="{i18n>Variabilní_symbol_záloha}" visible="{detailView>/ZalohaVisible}"/>
+								<Input id="idInputVS_ZALOHA" valueLiveUpdate="true" liveChange="onInfoChanged" value="{Data>FormData/VS_ZALOHA}" showValueHelp="false" width="100%" visible="{detailView>/ZalohaVisible}" editable="{= ${detailView>/editable} &amp;&amp; !${Data>FormData/ZALOHA_BELNR}}">
+									<layoutData>
+										<f:ColumnElementData cellsSmall="4" cellsLarge="4" />
+									</layoutData>		
+								</Input>	
+
+								<Label text="{i18n>Variabilní_symbol}" visible="{detailView>/IsNotEdison}"/>
+								<Input id="idInputVS" valueLiveUpdate="true" liveChange="onInfoChanged" value="{Data>FormData/VS}" showValueHelp="false" width="100%" visible="{=${detailView>/UhradaVisible} &amp;&amp; ${detailView>/IsNotEdison}}"  editable="{detailView>/editable}">
+									<layoutData>
+										<f:ColumnElementData cellsSmall="4" cellsLarge="4" />
+									</layoutData>		
+								</Input>									
+
+								<Label text="{i18n>Datum_splatnosti}" visible="{detailView>/IsNotEdison}"/>
+								<DatePicker id="idInputDatSpl" dateValue="{Data>FormData/DAT_SPL/value}" width="100%" editable="{detailView>/editable}" visible="{detailView>/IsNotEdison}">
+									<layoutData>
+										<f:ColumnElementData cellsSmall="4" cellsLarge="4" />
+									</layoutData>		
+								</DatePicker>	
+
+<!--
+					<Text text="{ path: 'Data>CrDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short', pattern: 'dd.MM.yyyy' } }"/> 
+-->
+								<Label text="{i18n>Částka}"/>
+								<Input  		
+										id="idInputWrbtr"																
+										value="{
+												path:'Data>FormData/WRBTR', 
+												type:'sap.ui.model.type.Float',
+												formatOptions: {
+													maxIntegerDigits: 11,
+													maxFractionDigits: 3,
+													minFractionDigits: 2,
+													parseAsString: true,
+													style: 'standard'												
+												}
+											}"
+										textAlign="Right" editable="{=${detailView>/editable} &amp;&amp; ${detailView>/IsNotEdison}}" change="onInputValueChanged" submit="onInputValueSubmit">	
+									<layoutData>
+										<f:ColumnElementData cellsSmall="2" cellsLarge="3" />
+									</layoutData>											
+								</Input>					
+								<Input id="idInputWaers" valueLiveUpdate="true" liveChange="onWaersChange" width="50%" value="{Data>FormData/WAERS}" showValueHelp="true" editable="{=${detailView>/editable} &amp;&amp; ${detailView>/IsNotEdison}}" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit">	
+									<layoutData>
+										<f:ColumnElementData cellsSmall="2" cellsLarge="2" />
+									</layoutData>									
+								</Input>
+
+								<Label text="{i18n>Text_k_žádosti}"/>
+								<TextArea id="idInputTextZadosti" rows="4" maxLength="300" value="{Data>FormData/TEXT_K_ZADOSTI}" width="100%" editable="{detailView>/editable}">	
+									<layoutData>
+										<f:ColumnElementData cellsSmall="4" cellsLarge="4" />
+									</layoutData>									
+								</TextArea>	
+								                                
+                                <Label text="{i18n>Bankovní_výpis}"/>
+                                <CheckBox id="isBankStatement" select="onBankStatementChange" selected="{Data>FormData/IS_BANK_STATEMENT}" editable="{detailView>/editable}" visible="{detailView>/IsNotEdison}">
+                                    <layoutData>
+                                        <f:ColumnElementData cellsSmall="1" cellsLarge="1" />
+                                    </layoutData>
+                                </CheckBox>
+                            
+                                <Input id="idEmailRecipient" valueLiveUpdate="true" liveChange="onInfoChanged" value="{Data>FormData/EMAIL_RECIPIENT}" visible="{= ${Data>FormData/IS_BANK_STATEMENT} ? true : false }" showValueHelp="true" placeholder="{i18n>Enter_recipient}" editable="{detailView>/editable}" valueHelpRequest="onInputValueHelpRequest" change="onInputValueChanged" submit="onInputValueSubmit" class="sapUiMediumMarginBottom">
+                                    <layoutData>
+                                        <f:ColumnElementData cellsSmall="2" cellsLarge="2" />
+                                    </layoutData>
+                                </Input>     
+								<Text text="{Data>FormData/EMAIL_RECIPIENT_OSOBA}" visible="{detailView>/IsNotEdison}"/>	
+				
+						</f:content>
+						</f:SimpleForm>
+
+						<f:SimpleForm  title="{i18n>Doklad_zálohy}" visible="{= !!${Data>FormData/ZALOHA_BELNR}}" layout="ColumnLayout" columnsL="1" columnsXL="1" columnsM="1">
+							<f:content>
+								<Label text="{Číslo_dokladu}"/>
+								<Input editable="false" value="{Data>FormData/ZALOHA_BUKRS}/{Data>FormData/ZALOHA_BELNR}/{Data>FormData/ZALOHA_GJAHR}" width="50%"/>
+							</f:content>
+						</f:SimpleForm>
+
+						<f:SimpleForm  title="{i18n>Doklad}" visible="{= !!${Data>FormData/BKPF_BELNR}}" layout="ColumnLayout" columnsL="1" columnsXL="1" columnsM="1">
+							<f:content>
+								<Label text="{i18n>Číslo_dokladu}"/>
+								<Input editable="false" value="{Data>FormData/BKPF_BUKRS}/{Data>FormData/BKPF_BELNR}/{Data>FormData/BKPF_GJAHR}" width="50%"/>
+							</f:content>
+						</f:SimpleForm>
+
+						<f:SimpleForm  title="{i18n>Doklad_MIRO}" visible="{= !!${Data>FormData/MIRO_BELNR}}" layout="ColumnLayout" columnsL="1" columnsXL="1" columnsM="1">
+							<f:content>
+								<Label text="{i18n>Číslo_dokladu}"/>
+								<Input editable="false" value="{Data>FormData/MIRO_BELNR}/{Data>FormData/MIRO_GJAHR}" width="50%"/>
+							</f:content>
+						</f:SimpleForm>
+
+						<core:Fragment fragmentName="zwf1.ues1.view.AttachmentsTable" type="XML"/>
+						<!-- <core:Fragment fragmentName="zwf1.ues1.view.LinksTable" type="XML"/> -->
+
+					</IconTabFilter>				
+
+					<IconTabFilter id="iconTabBarFilterData" icon="sap-icon://list" tooltip="{i18n>detailIconTabBarData}" key="iconTabBarFilterData">
+						<content>
+							<core:Fragment fragmentName="zwf1.ues1.view.DataTableResponsive" type="XML"/>
+						</content>
+					</IconTabFilter>
+
+					<IconTabFilter id="iconTabBarFilterAppr" icon="sap-icon://hr-approval" tooltip="{i18n>detailIconTabBarAppr}" key="iconTabBarFilterAppr"
+						count="{= ${ApproverSet}.length}">
+						<content>
+							<core:Fragment fragmentName="zwf1.ues1.view.ApproverTable" type="XML"/>
+						</content>
+					</IconTabFilter>
+				
+					<IconTabFilter id="iconTabBarFilterComment" icon="sap-icon://comment" tooltip="{i18n>detailIconTabBarComments}" key="iconTabBarFilterComment">
+						<content>
+							<core:Fragment fragmentName="zwf1.ues1.view.CommentsTable" type="XML"/>
+						</content>
+					</IconTabFilter>
+					
+					
+					<IconTabFilter id="iconTabBarFilterAttachments" icon="sap-icon://attachment" tooltip="{i18n>detailIconTabBarAttachments}" key="iconTabBarFilterAttachments">
+						<content>
+							<core:Fragment fragmentName="zwf1.ues1.view.Attachments" type="XML"/>
+						</content>
+					</IconTabFilter>
+					
+				</items>
+			</IconTabBar>
+		
+		</semantic:content>
+
+		<semantic:customFooterContent>
+			<Button press="onActionCreateSupplierReq" text="{i18n>Žádost_o_založení_dodavatele}" icon="sap-icon://supplier" visible="{=!${Data>FormData/LIFNR} &amp;&amp; ${detailView>/buttonSaveVisible}}"></Button>	
+			<Button id="actionButton_CANCEL_WF" press="onActionCancelWorkflow" type="Reject" icon="sap-icon://stop"></Button>
+			<Button press="onActionEdit" text="{i18n>Upravit}" icon="sap-icon://edit" visible="{detailView>/buttonEditVisible}"></Button>				
+			<Button text="{i18n>Uložit}" press="onActionSave" icon="sap-icon://save" visible="{detailView>/buttonSaveVisible}" type="Emphasized" ></Button>						
+			<Button press="onActionCheck" text="{i18n>Kontrola}" icon="sap-icon://validate" visible="{detailView>/buttonCheckVisible}"></Button>			
+
+			<Button id="actionButton_QUERY" press="onAction_QUERY" type="Default" icon="sap-icon://question-mark"></Button>	
+			<Button id="actionButton_REPLY" press="onAction_REPLY" type="Default" icon="sap-icon://response"></Button>	
+
+			<Button id="actionButton_START_WF" press="onActionStartWorkflow" type="Accept" icon="sap-icon://begin"></Button>
+			<Button id="actionButton_RETURN_ZADATEL" press="onAction_RETURN_ZADATEL" type="Emphasized" icon="sap-icon://media-rewind"></Button>
+			<Button id="actionButton_TO_APPROVE" press="onActionApprove" type="Accept" icon="sap-icon://begin"></Button>
+			<Button id="actionButton_RETURN_ONESTEP" press="onAction_RETURN_ONESTEP" type="Emphasized" icon="sap-icon://media-rewind"></Button>
+			<Button id="actionButton_APPROVE" press="onActionApprove" type="Accept" icon="sap-icon://accept"></Button>
+			<Button id="actionButton_REJECT" press="onActionReject" type="Reject" icon="sap-icon://decline"></Button>		
+			<Button id="actionButton_REJECT_OWN" press="onAction_REJECT_OWN" type="Reject" icon="sap-icon://decline"></Button>			
+			<Button id="actionButton_PAYMENT" press="onAction_PAYMENT" type="Accept" icon="sap-icon://accept"></Button>	
+		</semantic:customFooterContent>
+
+		<semantic:sendEmailAction>
+			<semantic:SendEmailAction id="shareEmail" press="onShareEmailPress"/>
+		</semantic:sendEmailAction>
+		<semantic:shareInJamAction>
+			<semantic:ShareInJamAction id="shareInJam" visible="{FLP>/isShareInJamActive}" press="onShareInJamPress"/>
+		</semantic:shareInJamAction>
+		<semantic:saveAsTileAction>
+			<footerbar:AddBookmarkButton id="shareTile" title="{detailView>/saveAsTileTitle}"/>
+		</semantic:saveAsTileAction>
+	</semantic:DetailPage>
+</mvc:View>

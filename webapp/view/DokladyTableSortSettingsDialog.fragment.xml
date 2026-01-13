@@ -1,0 +1,17 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		confirm="onPolozkyUhradyTableSortDialogConfirm">
+		<sortItems>
+            <ViewSettingsItem text="{i18n>nic}" key="" selected="true" />
+			<!-- <ViewSettingsItem text="Datum" key="DATUM/value"  /> -->
+			<ViewSettingsItem text="{i18n>Účet_HK}" key="HKONT" />
+			<ViewSettingsItem text="{i18n>Částka}" key="WRBTR" />
+			<ViewSettingsItem text="{i18n>NS}" key="KOSTL" />
+			<ViewSettingsItem text="{i18n>Prvek}" key="PSPNR" />
+			<ViewSettingsItem text="{i18n>Zdroj}" key="AUFNR" />
+			<ViewSettingsItem text="{i18n>Pracovní_úsek}" key="GSBER" />
+		</sortItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>
